@@ -194,6 +194,7 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
   }
 
   out.push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
+  if (p.background?.length) out.push(`Background: ${p.background.join("; ")}.`, "");
   if (p.side_project_stack?.length) out.push(`Side projects also use ${p.side_project_stack.join(", ")}.`, "");
 
   out.push("## Projects", "", ...featuredProjects(data).map(projectLine), "");
