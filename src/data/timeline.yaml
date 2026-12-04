@@ -10,15 +10,15 @@ profile:
   employer: Roblox
   employer_url: https://www.roblox.com
   team_focus: ML-serving infrastructure
-  team: Owner or tech lead on project teams of about five engineers; leading a project means coordinating 15-20 people across teams
+  team: Tech lead (no direct reports) on project teams of about five engineers, owning technical decisions and direction; coordinates 15-20 people across teams when leading a project
   location: San Francisco Bay Area, CA
   summary: >-
     Xige "Michael" Chen is a Senior Software Engineer at Roblox in the San Francisco Bay Area,
-    building ML-serving infrastructure and distributed job pipelines in C# and Python, used for
-    avatar creation in Roblox Studio. He owns projects on teams of about five engineers, and as
-    a project lead coordinates 15-20 people across teams. He has been at Roblox full-time since
-    2023 (Senior since 2026), after interning there in 2022, and studied Electrical and Computer
-    Engineering at UT Austin.
+    building ML-serving infrastructure and distributed job pipelines in C# and Python that power
+    generative AI creation tools in Roblox Studio. As a tech lead (no direct reports), he owns
+    technical decisions for project teams of about five engineers and coordinates 15-20 people
+    across teams. He has been at Roblox full-time since 2023 (Senior since 2026), after interning
+    there in 2022, and studied Electrical and Computer Engineering at UT Austin.
   education:
     school: The University of Texas at Austin
     school_url: https://www.utexas.edu
@@ -30,13 +30,15 @@ profile:
   skills:
     - Backend services and distributed systems (C#, Python, Kafka, ZooKeeper, Temporal, gRPC)
     - ML model serving and inference infrastructure (Triton, async serving, GPU capacity planning)
-    - Cloud and containers (AWS, S3, Docker)
+    - Cloud and infrastructure as code (AWS S3, SQS and IAM managed with Terraform; Docker)
     - Reliability and observability (on-call, dashboards, alerting, Grafana)
-    - Distributed systems and CRDTs
-    - Computer architecture and microarchitecture (x86, structural Verilog)
-    - Operating systems (C, x86 assembly)
     - LLM application tooling (OpenAI and Anthropic APIs, structured prompting)
     - Data science and ML (Python, NLP, computer vision)
+  # Academic and side-project depth, listed once after the skills.
+  background:
+    - computer architecture (x86, structural Verilog)
+    - operating systems (C, x86 assembly)
+    - CRDTs
   # Tools used only in side projects: listed once, after the skills, so backend roles see backend first.
   side_project_stack: [TypeScript, React, Next.js, Tailwind CSS, Swift]
   links:
