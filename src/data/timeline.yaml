@@ -35,9 +35,6 @@ profile:
     github: https://github.com/mxchen2001
     blog: https://www.silicon-notes.blog/
     # linkedin: https://www.linkedin.com/in/YOUR-HANDLE
-  # Accomplishments sheet > "Site export" tab > File > Share > Publish to web > CSV.
-  # Paste the link here (or set ACCOMPLISHMENTS_CSV_URL in Vercel). Empty = skipped.
-  accomplishments_csv: ""
   # contact: you@example.com
   # open_to: Senior and Staff software engineering roles; open to relocation
 

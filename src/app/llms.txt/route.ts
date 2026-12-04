@@ -3,12 +3,9 @@ import { loadAccomplishments } from "@/data/accomplishments";
 import { buildLlmsTxt } from "@/data/machine";
 
 export const dynamic = "force-static";
-export const revalidate = 86400; // pick up sheet edits daily
 
-export async function GET() {
-  const data = loadTimelineData();
-  const accomplishments = await loadAccomplishments(data.profile.accomplishments_csv);
-  return new Response(buildLlmsTxt(data, accomplishments), {
+export function GET() {
+  return new Response(buildLlmsTxt(loadTimelineData(), loadAccomplishments()), {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 }

@@ -3,7 +3,7 @@
 
 import type { TimelineData, Profile, ProjectItem } from "@/data/loader";
 import { normalizeDate, dateYear } from "@/data/utils";
-import { type Accomplishment, accomplishmentTags, byCompany, tagsByArea } from "@/data/accomplishments";
+import { type Accomplishment, allKeywords, byTheme, keywordsByTheme } from "@/data/accomplishments";
 
 export const SITE_URL = "https://www.mxchen.app";
 export const OG_IMAGE =
@@ -87,7 +87,7 @@ export function buildJsonLd(data: TimelineData, accomplishments: Accomplishment[
         name: p.education.school,
         ...(p.education.school_url ? { url: p.education.school_url } : {}),
       },
-      knowsAbout: dedupe([...p.skills, ...accomplishmentTags(accomplishments)]),
+      knowsAbout: dedupe([...p.skills, ...allKeywords(accomplishments)]),
       sameAs: sameAs(p),
       ...(p.contact ? { email: p.contact } : {}),
     },
@@ -149,7 +149,7 @@ export function buildLlmsTxt(data: TimelineData, accomplishments: Accomplishment
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- [${label(k)}](${v})`),
     "",
     ...(accomplishments.length
-      ? ["## Selected work", "", ...accomplishments.slice(0, 5).map((a) => `- ${a.bullet}`), ""]
+      ? ["## Selected work", "", ...accomplishments.slice(0, 5).map((a) => `- ${a.text}`), ""]
       : []),
     "## Projects",
     "",
@@ -180,19 +180,13 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
   ];
 
   if (accomplishments.length) {
-    out.push("## Selected accomplishments", "");
-    const groups = byCompany(accomplishments);
-    for (const [company, items] of groups) {
-      if (groups.length > 1) out.push(`### ${company}`, "");
-      for (const a of items) out.push(`- ${a.bullet}`);
-      out.push("");
+    const companies = [...new Set(accomplishments.map((a) => a.company).filter(Boolean))];
+    out.push(`## Selected accomplishments${companies.length === 1 ? ` (${companies[0]})` : ""}`, "");
+    for (const [theme, items] of byTheme(accomplishments)) {
+      out.push(`### ${theme}`, "", ...items.map((a) => `- ${a.text}`), "");
     }
-  }
-
-  const keywordGroups = tagsByArea(accomplishments);
-  if (keywordGroups.length) {
     out.push("## Keywords from work", "");
-    for (const [area, tags] of keywordGroups) out.push(`- ${area}: ${tags.join(", ")}`);
+    for (const [theme, keywords] of keywordsByTheme(accomplishments)) out.push(`- ${theme}: ${keywords.join(", ")}`);
     out.push("");
   }
 
