@@ -35,6 +35,7 @@ interface Profile {
   };
   work_languages?: string[];
   skills: string[];
+  side_project_stack?: string[];
   links: Record<string, string>;
   contact?: string;
   open_to?: string;

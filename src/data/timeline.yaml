@@ -9,7 +9,7 @@ profile:
   job_title: Senior Software Engineer
   employer: Roblox
   employer_url: https://www.roblox.com
-  team_focus: ML-serving infrastructure for avatar creation
+  team_focus: ML-serving infrastructure
   team: Owner or tech lead on project teams of about five engineers; leading a project means coordinating 15-20 people across teams
   location: San Francisco Bay Area, CA
   summary: >-
@@ -37,8 +37,8 @@ profile:
     - Operating systems (C, x86 assembly)
     - LLM application tooling (OpenAI and Anthropic APIs, structured prompting)
     - Data science and ML (Python, NLP, computer vision)
-    - Full-stack web (TypeScript, React, Next.js, Tailwind CSS)
-    - iOS (Swift)
+  # Tools used only in side projects: listed once, after the skills, so backend roles see backend first.
+  side_project_stack: [TypeScript, React, Next.js, Tailwind CSS, Swift]
   links:
     github: https://github.com/mxchen2001
     blog: https://www.silicon-notes.blog/

@@ -87,7 +87,7 @@ export function buildJsonLd(data: TimelineData, accomplishments: Accomplishment[
         name: p.education.school,
         ...(p.education.school_url ? { url: p.education.school_url } : {}),
       },
-      knowsAbout: dedupe([...(p.work_languages ?? []), ...p.skills, ...allKeywords(accomplishments)]),
+      knowsAbout: dedupe([...(p.work_languages ?? []), ...p.skills, ...allKeywords(accomplishments), ...(p.side_project_stack ?? [])]),
       sameAs: sameAs(p),
       ...(p.contact ? { email: p.contact } : {}),
     },
@@ -194,6 +194,7 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
   }
 
   out.push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
+  if (p.side_project_stack?.length) out.push(`Side projects also use ${p.side_project_stack.join(", ")}.`, "");
 
   out.push("## Projects", "", ...featuredProjects(data).map(projectLine), "");
   out.push(`Last updated ${new Date().toISOString().slice(0, 10)} from ${SITE_URL}.`, "");
