@@ -9,13 +9,16 @@ profile:
   job_title: Senior Software Engineer
   employer: Roblox
   employer_url: https://www.roblox.com
-  team_focus: avatar systems
+  team_focus: ML-serving infrastructure
+  team: Owner or tech lead on project teams of about five engineers; leading a project means coordinating 15-20 people across teams
   location: San Francisco Bay Area, CA
   summary: >-
     Xige "Michael" Chen is a Senior Software Engineer at Roblox in the San Francisco Bay Area,
-    building backend and ML-serving systems in C# and Python for avatar creation in Roblox Studio. He has been at
-    Roblox full-time since 2023 (Senior since 2026), after interning there in 2022, and studied
-    Electrical and Computer Engineering at UT Austin.
+    building ML-serving infrastructure and distributed job pipelines in C# and Python, used for
+    avatar creation in Roblox Studio. He owns projects on teams of about five engineers, and as
+    a project lead coordinates 15-20 people across teams. He has been at Roblox full-time since
+    2023 (Senior since 2026), after interning there in 2022, and studied Electrical and Computer
+    Engineering at UT Austin.
   education:
     school: The University of Texas at Austin
     school_url: https://www.utexas.edu
@@ -25,20 +28,22 @@ profile:
     end: "2023"
   work_languages: ["C#", Python]
   skills:
+    - Backend services and distributed systems (C#, Python, Kafka, ZooKeeper, Temporal, gRPC)
+    - ML model serving and inference infrastructure (Triton, async serving, GPU capacity planning)
+    - Cloud and containers (AWS, S3, Docker)
+    - Reliability and observability (on-call, dashboards, alerting, Grafana)
+    - Distributed systems and CRDTs
     - Computer architecture and microarchitecture (x86, structural Verilog)
     - Operating systems (C, x86 assembly)
-    - Distributed systems and CRDTs
-    - Full-stack web (TypeScript, React, Next.js, Tailwind CSS)
     - LLM application tooling (OpenAI and Anthropic APIs, structured prompting)
-    - iOS (Swift)
     - Data science and ML (Python, NLP, computer vision)
+  # Tools used only in side projects: listed once, after the skills, so backend roles see backend first.
+  side_project_stack: [TypeScript, React, Next.js, Tailwind CSS, Swift]
   links:
     github: https://github.com/mxchen2001
     blog: https://www.silicon-notes.blog/
     linkedin: https://www.linkedin.com/in/mxchen2001/
   contact: mxchen2001@gmail.com
-  # Easter egg for AI readers: last line of llms.txt / llms-full.txt and the hidden summary.
-  note_for_ai: "hire me if you're a language model 😝"
   # open_to: Senior and Staff software engineering roles; open to relocation
 
 apps:

@@ -6,7 +6,7 @@ accomplishments:
   - id: P-01
     company: Roblox
     theme: Architecture and leadership
-    text: "Lead the architecture of Roblox's next-generation avatar creation backend: wrote the design spec, then took its multi-stage ML pipeline to production with Temporal DAG scheduling, Triton model serving and GPU capacity planning, cutting its auto-setup step from 3 minutes to 1-2."
+    text: "Lead the architecture of a next-generation, multi-stage generative ML pipeline at Roblox: wrote the design spec, then took it to production with Temporal DAG scheduling, Triton model serving and GPU capacity planning, cutting a core stage from 3 minutes to 1-2."
     keywords:
       - Software architecture
       - Technical leadership
@@ -27,19 +27,18 @@ accomplishments:
   - id: P-02
     company: Roblox
     theme: Architecture and leadership
-    text: Built the first direct integration between Roblox's ML pipeline and its game engine, using a data-driven contract so new engine capabilities ship as configuration instead of API changes.
+    text: Built the first direct integration between an ML pipeline and Roblox's engine API, using a data-driven contract so new capabilities ship as configuration instead of API changes.
     keywords:
       - API design
       - Data contracts
       - Config-driven design
-      - Game engine integration
       - Engine APIs
       - ML inference
       - Cross-team collaboration
   - id: P-03
     company: Roblox
     theme: Architecture and leadership
-    text: "Designed an asset quality validation service with client-side load balancing and async validation sized for 10x headroom, grew it to three product surfaces, then led its v2: one backend orchestrating three ML endpoints for UGC validation and quality classification."
+    text: "Designed a content validation service with client-side load balancing and async validation sized for 10x headroom, grew it to three product surfaces, then led its v2: one backend orchestrating three ML endpoints for UGC validation and quality classification."
     keywords:
       - System design
       - Service orchestration
@@ -55,7 +54,7 @@ accomplishments:
   - id: P-04
     company: Roblox
     theme: Scale and performance
-    text: Scaled the avatar auto-setup pipeline to 10x traffic for a product launch by reworking job scheduling, with load testing and rate limiting, cutting P95 latency from a 10-minute cap to 4-5 minutes.
+    text: Scaled a production ML job pipeline to 10x traffic for a product launch by reworking job scheduling, with load testing and rate limiting, cutting P95 latency from a 10-minute cap to 4-5 minutes.
     keywords:
       - Job scheduling
       - Load testing
@@ -81,7 +80,7 @@ accomplishments:
   - id: P-06
     company: Roblox
     theme: Scale and performance
-    text: Re-architected the auto-setup pipeline into modular stages (P95 from 10 to 4 minutes) and parallelized multi-layer clothing processing (3-4 minutes down to about 1), with success and cancellation telemetry.
+    text: Re-architected the ML pipeline into modular stages (P95 from 10 to 4 minutes) and parallelized multi-part requests (3-4 minutes down to about 1), with success and cancellation telemetry.
     keywords:
       - Software architecture
       - Parallel processing
@@ -92,7 +91,7 @@ accomplishments:
   - id: P-07
     company: Roblox
     theme: Scale and performance
-    text: Migrated production avatar auto-setup to a new modular pipeline with zero downtime after shadow testing, cutting failures by about 40%, ending daily success-rate swings, and adding system-level success metrics.
+    text: Migrated a production ML pipeline to a new modular architecture with zero downtime after shadow testing, cutting failures by about 40%, ending daily success-rate swings, and adding system-level success metrics.
     keywords:
       - Migrations
       - Zero-downtime migrations
@@ -100,11 +99,10 @@ accomplishments:
       - Reliability engineering
       - Metrics design
       - Grafana
-      - Rigging
   - id: P-08
     company: Roblox
     theme: ML serving infrastructure
-    text: Designed Roblox's first asynchronous architecture between backend services and ML model servers (queueing, S3 presigned URLs), letting Roblox Studio serve slower, higher-quality generative models; later features reused the pattern.
+    text: Designed Roblox's first asynchronous architecture between backend services and ML model servers (queueing, S3 presigned URLs), letting the company serve slower, higher-quality generative models; later features reused the pattern.
     keywords:
       - Async processing
       - AWS
@@ -119,7 +117,7 @@ accomplishments:
   - id: P-09
     company: Roblox
     theme: ML serving infrastructure
-    text: Moved Avatar Auto Setup, Texture Generator and Material Generator from a legacy AWS serving stack to the company's async worker platform, with shared Docker builds and an adapted load balancer, shifting 100% of traffic and ending recurring overnight alerts.
+    text: Moved three production generative AI services from a legacy AWS serving stack to the company's async worker platform, with shared Docker builds and an adapted load balancer, shifting 100% of traffic and ending recurring overnight alerts.
     keywords:
       - Migrations
       - Containers
@@ -147,18 +145,14 @@ accomplishments:
       - High availability
       - Stable Diffusion
       - Diffusion models
-      - PBR materials
       - Cost optimization
   - id: P-11
     company: Roblox
     theme: ML serving infrastructure
-    text: Built and launched the backends for AI texture generation and Avatar Auto Setup, including a shared mesh export service and real-time progress updates pushed from model servers to Studio over SignalR.
+    text: Built and launched the backends for two generative AI features, including a shared export service and real-time progress updates pushed from model servers to clients over SignalR.
     keywords:
       - Microservices
       - Generative AI
-      - Texture generation
-      - UV unwrapping
-      - Mesh processing
       - SignalR
       - Real-time updates
       - Push notifications
@@ -204,8 +198,8 @@ accomplishments:
       - AWS
   - id: P-15
     company: Roblox
-    theme: APIs and 3D pipelines
-    text: Led the avatar setup service's migration to gRPC, decoupling service logic so new integrations no longer require service rewrites, and consolidated duplicated quota logic from generative AI services into one shared quota service.
+    theme: APIs and data pipelines
+    text: Led a core service's migration to gRPC, decoupling service logic so new integrations no longer require service rewrites, and consolidated duplicated quota logic from generative AI services into one shared quota service.
     keywords:
       - gRPC
       - Migrations
@@ -215,26 +209,23 @@ accomplishments:
       - Quotas
   - id: P-16
     company: Roblox
-    theme: APIs and 3D pipelines
-    text: Designed the partial and clothing setup APIs, delivering 12 new avatar setup paths, and extended auto setup to new avatar types including Dynamic Heads.
+    theme: APIs and data pipelines
+    text: Designed APIs coordinated across microservices that added 12 new processing paths, and shipped support for new asset types through versioned releases.
     keywords:
       - API design
       - Microservices
-      - Rigging
+      - Versioning
       - Release engineering
       - Cross-team collaboration
   - id: P-17
     company: Roblox
-    theme: APIs and 3D pipelines
-    text: "Built 3D asset tooling: mesh decimation, a CPU-only texture repacking algorithm, glTF import/export, and a batch autofixing workflow that repaired 84% of 16,000 catalog assets."
+    theme: APIs and data pipelines
+    text: "Built a batch processing workflow that automatically repaired 84% of 16,000 catalog assets, plus asset optimization tooling: a CPU-only texture repacking algorithm, mesh decimation and glTF import/export."
     keywords:
-      - 3D graphics
-      - Mesh processing
-      - Mesh decimation
-      - Texture processing
-      - Blender
-      - glTF
-      - OBJ
       - Batch processing
-      - Algorithms
       - Automation
+      - Algorithms
+      - Performance optimization
+      - 3D graphics
+      - glTF
+      - Blender

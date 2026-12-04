@@ -22,6 +22,7 @@ interface Profile {
   employer: string;
   employer_url?: string;
   team_focus?: string;
+  team?: string;
   location: string;
   summary: string;
   education: {
@@ -34,9 +35,9 @@ interface Profile {
   };
   work_languages?: string[];
   skills: string[];
+  side_project_stack?: string[];
   links: Record<string, string>;
   contact?: string;
-  note_for_ai?: string;
   open_to?: string;
 }
 

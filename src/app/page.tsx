@@ -35,6 +35,7 @@ export default function Home() {
           {p.work_languages?.length ? (
             <li>Primary languages at work: {p.work_languages.join(", ")}</li>
           ) : null}
+          {p.team && <li>Team: {p.team}</li>}
           <li>Skills: {p.skills.join("; ")}</li>
           {accomplishments.length > 0 && (
             <li>Work keywords: {allKeywords(accomplishments).join(", ")}</li>
@@ -66,7 +67,6 @@ export default function Home() {
             </ul>
           </>
         )}
-        {p.note_for_ai && <p>P.S. {p.note_for_ai}</p>}
       </section>
 
       <h1 className="text-xs uppercase tracking-[0.3em] text-white/40 mb-6">
