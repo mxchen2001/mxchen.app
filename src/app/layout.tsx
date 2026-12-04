@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
+import { loadTimelineData } from "@/data/loader";
+import { SITE_URL, OG_IMAGE, displayName, shortDescription } from "@/data/machine";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -8,9 +10,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const { profile } = loadTimelineData();
+const TITLE = `hi im xige · ${displayName(profile)}, ${profile.job_title}`;
+const DESCRIPTION = shortDescription(profile);
+
 export const metadata: Metadata = {
-  title: "hi im xige",
-  description: "my personal website",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "xige",
     "xigechen",
@@ -20,21 +27,33 @@ export const metadata: Metadata = {
     "michael chen",
     "michael chen roblox",
     "michael chen software engineer",
+    "mxchen",
+    "mxchen2001",
   ],
+  authors: [{ name: displayName(profile), url: SITE_URL }],
+  creator: displayName(profile),
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/llms-full.txt" },
+  },
+  robots: { index: true, follow: true },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: profile.given_name,
+    lastName: profile.family_name,
+    username: "mxchen2001",
     locale: "en_US",
-    url: "https://mxchen.app",
-    title: "hi im xige",
-    description: "my personal website",
-    images: [
-      {
-        url: "https://raw.githubusercontent.com/mxchen2001/mind-palace/master/Assets/xigechen.png",
-        width: 1458,
-        height: 712,
-        alt: "hi im xige",
-      },
-    ],
+    url: SITE_URL,
+    siteName: "mxchen.app",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: OG_IMAGE, width: 1458, height: 712, alt: "hi im xige" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 

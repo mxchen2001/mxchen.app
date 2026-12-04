@@ -1,3 +1,45 @@
+# Identity facts for machines (JSON-LD, /llms.txt, /llms-full.txt, screen-reader summary).
+# Nothing here renders visibly. Work, projects, and school below are reused automatically.
+profile:
+  name: Xige Chen
+  given_name: Xige
+  family_name: Chen
+  goes_by: Michael
+  alternate_names: [Michael Chen, Xige Chen, "Xige (Michael) Chen", mxchen, mxchen2001, 熙舸]
+  job_title: Senior Software Engineer
+  employer: Roblox
+  employer_url: https://www.roblox.com
+  team_focus: avatar systems
+  location: San Francisco Bay Area, CA
+  summary: >-
+    Xige "Michael" Chen is a Senior Software Engineer at Roblox in the San Francisco Bay Area,
+    working on avatar systems. He joined Roblox as an intern in 2022, went full-time in August 2023,
+    and was promoted to Senior in April 2026. He studied Electrical and Computer Engineering at
+    UT Austin (2019–2023), where he was a teaching assistant for Computer Architecture (EE 460N)
+    and Introduction to Computing (EE 306). Outside work he ships side projects end to end:
+    LLM tooling, consumer web apps, and developer tools.
+  education:
+    school: The University of Texas at Austin
+    school_url: https://www.utexas.edu
+    short: UT Austin ECE
+    degree: B.S. Electrical and Computer Engineering
+    start: "2019"
+    end: "2023"
+  skills:
+    - Computer architecture and microarchitecture (x86, structural Verilog)
+    - Operating systems (C, x86 assembly)
+    - Distributed systems and CRDTs
+    - Full-stack web (TypeScript, React, Next.js, Tailwind CSS)
+    - LLM application tooling (OpenAI and Anthropic APIs, structured prompting)
+    - iOS (Swift)
+    - Data science and ML (Python, NLP, computer vision)
+  links:
+    github: https://github.com/mxchen2001
+    blog: https://www.silicon-notes.blog/
+    # linkedin: https://www.linkedin.com/in/YOUR-HANDLE
+  # contact: you@example.com
+  # open_to: Senior and Staff software engineering roles; open to relocation
+
 apps:
   - emoji: "✈️"
     name: Compensair

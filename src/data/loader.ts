@@ -2,7 +2,41 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { parse } from "yaml";
 
-export type { App, WorkItem, ProjectItem, SemesterItem, BlogItem, TimelineData };
+export type {
+  App,
+  WorkItem,
+  ProjectItem,
+  SemesterItem,
+  BlogItem,
+  Profile,
+  TimelineData,
+};
+
+interface Profile {
+  name: string;
+  given_name: string;
+  family_name: string;
+  goes_by?: string;
+  alternate_names: string[];
+  job_title: string;
+  employer: string;
+  employer_url?: string;
+  team_focus?: string;
+  location: string;
+  summary: string;
+  education: {
+    school: string;
+    school_url?: string;
+    short?: string;
+    degree?: string;
+    start: string;
+    end: string;
+  };
+  skills: string[];
+  links: Record<string, string>;
+  contact?: string;
+  open_to?: string;
+}
 
 interface App {
   emoji: string;
@@ -47,6 +81,7 @@ interface BlogItem {
 }
 
 interface TimelineData {
+  profile: Profile;
   apps: App[];
   work: WorkItem[];
   projects: ProjectItem[];

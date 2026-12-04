@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="flex items-center justify-center md:justify-start">
           <a
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             href="https://github.com/mxchen2001"
             className="text-white/40 hover:text-white/70"
           >

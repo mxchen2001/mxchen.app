@@ -36,26 +36,27 @@ export default function Portfolio({
         about me
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-black/95 overflow-y-auto">
-          <div className="max-w-3xl mx-auto px-4 py-8">
-            <button
-              onClick={() => setOpen(false)}
-              className="text-[10px] uppercase tracking-[0.3em] text-white/30 hover:text-white/60 transition-colors cursor-pointer block mx-auto mb-4"
-            >
-              close
-            </button>
-            <Bio />
-            <Timeline
-              work={work}
-              projectData={projectData}
-              schoolProjectsData={schoolProjectsData}
-              schoolData={schoolData}
-              blogData={blogData}
-            />
-          </div>
+      {/* Always server-rendered so crawlers see it; CSS only hides it until opened. */}
+      <div
+        className={`fixed inset-0 z-50 bg-black/95 overflow-y-auto ${open ? "" : "hidden"}`}
+      >
+        <div className="max-w-3xl mx-auto px-4 py-8">
+          <button
+            onClick={() => setOpen(false)}
+            className="text-[10px] uppercase tracking-[0.3em] text-white/30 hover:text-white/60 transition-colors cursor-pointer block mx-auto mb-4"
+          >
+            close
+          </button>
+          <Bio />
+          <Timeline
+            work={work}
+            projectData={projectData}
+            schoolProjectsData={schoolProjectsData}
+            schoolData={schoolData}
+            blogData={blogData}
+          />
         </div>
-      )}
+      </div>
     </>
   );
 }

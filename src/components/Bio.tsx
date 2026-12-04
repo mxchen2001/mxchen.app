@@ -3,10 +3,10 @@ export default function Bio() {
     <div className="flex flex-col items-center justify-center gap-4 mt-8">
       <h2 className="text-3xl text-center">mxchen</h2>
       <div className="flex justify-center gap-6 text-sm">
-        <a target="_blank" rel="noopener noreferrer" href="https://www.silicon-notes.blog/">
+        <a target="_blank" rel="me noopener noreferrer" href="https://www.silicon-notes.blog/">
           silicon-notes
         </a>
-        <a target="_blank" rel="noopener noreferrer" href="https://github.com/mxchen2001">
+        <a target="_blank" rel="me noopener noreferrer" href="https://github.com/mxchen2001">
           github
         </a>
       </div>

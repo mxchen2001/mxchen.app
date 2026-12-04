@@ -1,12 +1,48 @@
 import Portfolio from "@/components/Portfolio";
 import AppGrid from "@/components/AppGrid";
 import { loadTimelineData } from "@/data/loader";
+import { buildJsonLd, displayName, headline, SITE_URL } from "@/data/machine";
 
 export default function Home() {
   const data = loadTimelineData();
+  const p = data.profile;
+  const jsonLd = buildJsonLd(data);
 
   return (
     <div className="h-screen flex flex-col items-center justify-center px-4 overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      {/* Visually hidden summary: read by crawlers, AI tools, and screen readers. */}
+      <section className="sr-only" aria-label="Profile summary">
+        <h2>
+          {displayName(p)}: {headline(p)}
+        </h2>
+        <p>{p.summary}</p>
+        <ul>
+          <li>Current role: {headline(p)}{p.team_focus ? `, ${p.team_focus}` : ""}</li>
+          <li>Location: {p.location}</li>
+          <li>
+            Education: {p.education.degree ? `${p.education.degree}, ` : ""}
+            {p.education.school} ({p.education.start}–{p.education.end})
+          </li>
+          <li>Skills: {p.skills.join("; ")}</li>
+          {p.open_to && <li>Open to: {p.open_to}</li>}
+          {Object.entries(p.links ?? {}).map(([k, v]) => (
+            <li key={k}>
+              {k}: <a href={v} rel="me">{v}</a>
+            </li>
+          ))}
+          <li>
+            Full profile as Markdown: <a href={`${SITE_URL}/llms-full.txt`}>{SITE_URL}/llms-full.txt</a>
+          </li>
+        </ul>
+      </section>
+
       <h1 className="text-xs uppercase tracking-[0.3em] text-white/40 mb-6">
         mxchen.app
       </h1>
