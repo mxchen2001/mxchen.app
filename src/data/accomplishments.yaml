@@ -1,0 +1,186 @@
+# Public-ready accomplishments shown on mxchen.app (AI-readable files and hidden page text).
+# Generated from the private "Public accomplishments" tab of the Accomplishments sheet by
+# scripts/sync-accomplishments.mjs. Edit the sheet, then re-run the script; don't edit by hand.
+
+accomplishments:
+  - id: P-01
+    company: Roblox
+    theme: Architecture and leadership
+    text: "Lead the architecture of Roblox's next-generation avatar creation backend: wrote the design spec, then took its multi-stage ML pipeline to production with Temporal DAG scheduling, Triton model serving and GPU capacity planning, cutting its auto-setup step from 3 minutes to 1-2."
+    keywords:
+      - Software architecture
+      - Technical leadership
+      - Design docs
+      - Temporal
+      - Triton
+      - Workflow orchestration
+      - GPU capacity planning
+      - ML model serving
+      - Generative AI
+  - id: P-02
+    company: Roblox
+    theme: Architecture and leadership
+    text: Built the first direct integration between Roblox's ML pipeline and its game engine, using a data-driven contract so new engine capabilities ship as configuration instead of API changes.
+    keywords:
+      - API design
+      - Data contracts
+      - Game engine integration
+      - ML inference
+      - Cross-team collaboration
+  - id: P-03
+    company: Roblox
+    theme: Architecture and leadership
+    text: "Designed an asset quality validation service with client-side load balancing and async validation sized for 10x headroom, grew it to three product surfaces, then led its v2: one backend orchestrating three ML endpoints for UGC validation and quality classification."
+    keywords:
+      - System design
+      - Service orchestration
+      - Load balancing
+      - Capacity planning
+      - Caching
+      - ML inference
+      - Design docs
+  - id: P-04
+    company: Roblox
+    theme: Scale and performance
+    text: Scaled the avatar auto-setup pipeline to 10x traffic for a product launch by reworking job scheduling, with load testing and rate limiting, cutting P95 latency from a 10-minute cap to 4-5 minutes.
+    keywords:
+      - Job scheduling
+      - Load testing
+      - Rate limiting
+      - Capacity planning
+      - Scalability
+      - Latency optimization
+  - id: P-05
+    company: Roblox
+    theme: Scale and performance
+    text: Built a Kafka/ZooKeeper-backed job scheduler and async dispatcher with priority scheduling and shadow traffic, cutting P95 latency 47%, halving average latency and roughly tripling compute utilization.
+    keywords:
+      - Kafka
+      - ZooKeeper
+      - Job scheduling
+      - Priority scheduling
+      - Distributed systems
+      - Async processing
+      - Concurrency
+  - id: P-06
+    company: Roblox
+    theme: Scale and performance
+    text: Re-architected the auto-setup pipeline into modular stages (P95 from 10 to 4 minutes) and parallelized multi-layer clothing processing (3-4 minutes down to about 1), with success and cancellation telemetry.
+    keywords:
+      - Software architecture
+      - Parallel processing
+      - Telemetry
+      - Latency optimization
+      - Distributed pipelines
+  - id: P-07
+    company: Roblox
+    theme: Scale and performance
+    text: Migrated production avatar auto-setup to a new modular pipeline with zero downtime after shadow testing, cutting failures by about 40%, ending daily success-rate swings, and adding system-level success metrics.
+    keywords:
+      - Migrations
+      - Shadow traffic
+      - Zero-downtime migrations
+      - Reliability engineering
+      - Metrics design
+      - Grafana
+  - id: P-08
+    company: Roblox
+    theme: ML serving infrastructure
+    text: Designed Roblox's first asynchronous architecture between backend services and ML model servers (queueing, S3 presigned URLs), letting Roblox Studio serve slower, higher-quality generative models; later features reused the pattern.
+    keywords:
+      - Async processing
+      - AWS
+      - ML inference
+      - Generative AI
+      - Queueing
+  - id: P-09
+    company: Roblox
+    theme: ML serving infrastructure
+    text: Moved Avatar Auto Setup, Texture Generator and Material Generator from a legacy AWS serving stack to the company's async worker platform, with shared Docker builds and an adapted load balancer, shifting 100% of traffic and ending recurring overnight alerts.
+    keywords:
+      - Migrations
+      - Containers
+      - Docker
+      - GPU infrastructure
+      - Load balancing
+      - Configuration management
+      - Cost optimization
+  - id: P-10
+    company: Roblox
+    theme: ML serving infrastructure
+    text: Took Material Generator to general availability at 99.9% availability by moving model serving to async, then added webhook callbacks that removed separate result processors, cutting latency and cost and enabling active-active serving.
+    keywords:
+      - ML model serving
+      - Webhooks
+      - Event-driven architecture
+      - High availability
+      - Cost optimization
+  - id: P-11
+    company: Roblox
+    theme: ML serving infrastructure
+    text: Built and launched the backends for AI texture generation and Avatar Auto Setup, including a shared mesh export service and real-time progress updates pushed from model servers to Studio over SignalR.
+    keywords:
+      - Microservices
+      - Generative AI
+      - SignalR
+      - Real-time updates
+      - Push notifications
+      - Mesh processing
+  - id: P-12
+    company: Roblox
+    theme: Reliability and delivery
+    text: Own orchestration for a distributed ML pipeline of long-running jobs, bringing it to 99.9% availability with zero major incidents.
+    keywords:
+      - Workflow orchestration
+      - Reliability engineering
+      - High availability
+      - Incident response
+      - Long-running jobs
+  - id: P-13
+    company: Roblox
+    theme: Reliability and delivery
+    text: Built CI/CD, isolated test environments, and shadow and staging pipelines that mirror production traffic, so new models are validated on real requests before promotion.
+    keywords:
+      - CI/CD
+      - Testing
+      - Shadow traffic
+      - Staged rollouts
+      - Model deployment
+      - Release engineering
+  - id: P-14
+    company: Roblox
+    theme: Reliability and delivery
+    text: Own on-call for the team's live backends, with playbooks, dashboards and alerts that kept GA services stable through AWS and platform upgrades.
+    keywords:
+      - On-call
+      - Observability
+      - Monitoring
+      - Runbooks
+  - id: P-15
+    company: Roblox
+    theme: APIs and 3D pipelines
+    text: Led the avatar setup service's migration to gRPC, decoupling service logic so new integrations no longer require service rewrites.
+    keywords:
+      - gRPC
+      - Migrations
+      - Refactoring
+  - id: P-16
+    company: Roblox
+    theme: APIs and 3D pipelines
+    text: Designed the partial and clothing setup APIs, delivering 12 new avatar setup paths, and extended auto setup to new avatar types including Dynamic Heads.
+    keywords:
+      - API design
+      - Microservices
+      - Rigging
+      - Release engineering
+  - id: P-17
+    company: Roblox
+    theme: APIs and 3D pipelines
+    text: "Built 3D asset tooling: mesh decimation, a CPU-only texture repacking algorithm, glTF import/export, and a batch autofixing workflow that repaired 84% of 16,000 catalog assets."
+    keywords:
+      - 3D graphics
+      - Mesh processing
+      - Blender
+      - glTF
+      - Batch processing
+      - Algorithms

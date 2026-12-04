@@ -1,15 +1,13 @@
 import Portfolio from "@/components/Portfolio";
 import AppGrid from "@/components/AppGrid";
 import { loadTimelineData } from "@/data/loader";
-import { loadAccomplishments, accomplishmentTags } from "@/data/accomplishments";
+import { loadAccomplishments, allKeywords } from "@/data/accomplishments";
 import { buildJsonLd, displayName, headline, SITE_URL } from "@/data/machine";
 
-export const revalidate = 86400; // pick up Accomplishments sheet edits daily
-
-export default async function Home() {
+export default function Home() {
   const data = loadTimelineData();
   const p = data.profile;
-  const accomplishments = await loadAccomplishments(p.accomplishments_csv);
+  const accomplishments = loadAccomplishments();
   const jsonLd = buildJsonLd(data, accomplishments);
 
   return (
@@ -36,7 +34,7 @@ export default async function Home() {
           </li>
           <li>Skills: {p.skills.join("; ")}</li>
           {accomplishments.length > 0 && (
-            <li>Work keywords: {accomplishmentTags(accomplishments).join(", ")}</li>
+            <li>Work keywords: {allKeywords(accomplishments).join(", ")}</li>
           )}
           {p.open_to && <li>Open to: {p.open_to}</li>}
           {Object.entries(p.links ?? {}).map(([k, v]) => (
@@ -54,7 +52,7 @@ export default async function Home() {
             <ul>
               {accomplishments.slice(0, 8).map((a) => (
                 <li key={a.id}>
-                  {a.company}: {a.bullet}
+                  {a.company}: {a.text}
                 </li>
               ))}
             </ul>
