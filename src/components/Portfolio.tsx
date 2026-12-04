@@ -52,7 +52,7 @@ export default function Portfolio({
             work={work}
             projectData={projectData}
             schoolProjectsData={schoolProjectsData}
-            schoolData={schoolData}
+            schoolData={open ? schoolData : []} /* coursework only after opening */
             blogData={blogData}
           />
         </div>

@@ -2,7 +2,7 @@
 // Everything is generated from timeline.yaml so it never drifts from the visible site.
 
 import type { TimelineData, Profile, ProjectItem } from "@/data/loader";
-import { normalizeDate } from "@/data/utils";
+import { normalizeDate, dateYear } from "@/data/utils";
 import { type Accomplishment, accomplishmentTags, byCompany } from "@/data/accomplishments";
 
 export const SITE_URL = "https://www.mxchen.app";
@@ -37,15 +37,6 @@ function byDateDesc<T extends { date: string }>(items: T[]): T[] {
 
 function absolute(url: string): string {
   return url.startsWith("/") ? `${SITE_URL}${url}` : url;
-}
-
-/** Tech used across projects, most frequent first. */
-export function techStack(data: TimelineData): string[] {
-  const counts = new Map<string, number>();
-  for (const p of [...data.projects, ...data.school_projects]) {
-    for (const k of p.keywords ?? []) counts.set(k, (counts.get(k) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
 }
 
 const LINK_LABELS: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn", blog: "Blog" };
@@ -96,126 +87,114 @@ export function buildJsonLd(data: TimelineData, accomplishments: Accomplishment[
         name: p.education.school,
         ...(p.education.school_url ? { url: p.education.school_url } : {}),
       },
-      knowsAbout: dedupe([...p.skills, ...accomplishmentTags(accomplishments), ...techStack(data)]),
+      knowsAbout: dedupe([...p.skills, ...accomplishmentTags(accomplishments)]),
       sameAs: sameAs(p),
       ...(p.contact ? { email: p.contact } : {}),
     },
   };
 }
 
-// ---------------------------------------------------------------- llms.txt
+// ---------------------------------------------------------------- shared
 
-function projectLine(pr: ProjectItem): string {
-  const tech = pr.keywords?.length ? ` (${pr.keywords.join(", ")})` : "";
-  const archived = pr.archived ? " [archived]" : "";
-  return `- [${pr.name}](${absolute(pr.link)}): ${pr.desc}${tech}${archived}`;
+/** Projects worth an AI's attention: recent ones plus the hardest. The rest stay in the about-me timeline. */
+function featuredProjects(data: TimelineData): { project: ProjectItem; school: boolean }[] {
+  const cutoff = new Date().getFullYear() - 2;
+  const pick = (items: ProjectItem[], school: boolean) =>
+    items
+      .filter((x) => !x.archived && (Number(dateYear(x.date)) >= cutoff || (x.difficulty ?? 0) >= 4))
+      .map((project) => ({ project, school }));
+  return [...pick(data.projects, false), ...pick(data.school_projects, true)].sort((a, b) =>
+    normalizeDate(b.project.date).localeCompare(normalizeDate(a.project.date)),
+  );
 }
+
+function projectLine({ project, school }: { project: ProjectItem; school: boolean }): string {
+  return `- [${project.name}](${absolute(project.link)}): ${project.desc}${school ? " (university project)" : ""}`;
+}
+
+/** One line per organization. Current employer lists each title; earlier ones collapse to a year range. */
+function experienceLines(data: TimelineData): string[] {
+  const groups = new Map<string, { role: string; start: string; end: string }[]>();
+  for (const w of byDateDesc(data.work)) {
+    const [rolePart, orgPart] = w.title.split(" @ ");
+    const org = (orgPart ?? w.desc.split(" — ")[0]).trim();
+    const role = rolePart.trim().replace(/^.+ TA$/, "Teaching Assistant");
+    if (!groups.has(org)) groups.set(org, []);
+    groups.get(org)!.push({ role, start: w.date, end: w.end });
+  }
+  return [...groups.entries()].map(([org, roles]) => {
+    if (org === data.profile.employer) {
+      return `- ${org}: ${roles.map((r) => `${r.role} (${fmtDate(r.start)} – ${fmtDate(r.end)})`).join("; ")}`;
+    }
+    const years = roles.flatMap((r) => [r.start, r.end]).filter((d) => d !== "present").map(dateYear).sort();
+    const range = years[0] === years.at(-1) ? years[0] : `${years[0]}–${years.at(-1)}`;
+    return `- ${org}: ${[...new Set(roles.map((r) => r.role))].join(", ")} (${range})`;
+  });
+}
+
+// ---------------------------------------------------------------- llms.txt
 
 /** Short index per the llms.txt convention (https://llmstxt.org). */
 export function buildLlmsTxt(data: TimelineData, accomplishments: Accomplishment[] = []): string {
   const p = data.profile;
-  const active = byDateDesc(data.projects.filter((x) => !x.archived));
-  const lines = [
+  return [
     `# ${displayName(p)}`,
     "",
     `> ${shortDescription(p)}`,
     "",
-    p.summary.trim(),
-    "",
     "## Profile",
     "",
-    `- [Full profile](${SITE_URL}/llms-full.txt): experience${accomplishments.length ? `, ${accomplishments.length} selected accomplishments` : ""}, skills, projects, education, and coursework in one Markdown file`,
-    `- [Website](${SITE_URL}/): personal homepage`,
+    `- [Full profile](${SITE_URL}/llms-full.txt): experience, accomplishments, skills, and projects`,
+    `- [Website](${SITE_URL}/)`,
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- [${label(k)}](${v})`),
     "",
     ...(accomplishments.length
-      ? [
-          "## Selected work",
-          "",
-          ...accomplishments.slice(0, 6).map((a) => `- [${a.headline || a.id}](${SITE_URL}/llms-full.txt): ${a.bullet}`),
-          "",
-        ]
+      ? ["## Selected work", "", ...accomplishments.slice(0, 5).map((a) => `- ${a.bullet}`), ""]
       : []),
     "## Projects",
     "",
-    ...active.map(projectLine),
+    ...featuredProjects(data).map(projectLine),
     "",
-    "## Optional",
-    "",
-    ...byDateDesc(data.school_projects).map(projectLine),
-    "",
-  ];
-  return lines.join("\n");
+  ].join("\n");
 }
 
-/** Everything in one Markdown document: a resume an LLM can quote from. */
+/** One Markdown resume an LLM can quote from. Coursework and older projects are left out on purpose. */
 export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplishment[] = []): string {
   const p = data.profile;
-  const out: string[] = [];
-  const push = (...l: string[]) => out.push(...l);
-
-  push(
+  const out: string[] = [
     `# ${displayName(p)}: ${headline(p)}`,
-    "",
-    `Plain-text profile of ${displayName(p)}, generated from ${SITE_URL}. Last updated ${new Date().toISOString().slice(0, 10)}.`,
-    "",
-    "## Summary",
     "",
     p.summary.trim(),
     "",
-    "## At a glance",
-    "",
-    `- Name: ${p.name} (goes by ${p.goes_by ?? p.given_name}). Also known as: ${p.alternate_names.join(", ")}`,
-    `- Current role: ${headline(p)}${p.team_focus ? `, ${p.team_focus}` : ""}`,
     `- Location: ${p.location}`,
-    `- Education: ${p.education.degree ? `${p.education.degree}, ` : ""}${p.education.school} (${p.education.start}–${p.education.end})`,
+    `- Education: ${p.education.degree ? `${p.education.degree}, ` : ""}${p.education.school} (${p.education.end})`,
     ...(p.open_to ? [`- Open to: ${p.open_to}`] : []),
     ...(p.contact ? [`- Contact: ${p.contact}`] : []),
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- ${label(k)}: ${v}`),
+    `- Also known as: ${p.alternate_names.join(", ")}`,
     "",
     "## Experience",
     "",
-  );
-
-  for (const w of byDateDesc(data.work)) {
-    push(`- ${w.title}, ${w.desc} (${fmtDate(w.date)} – ${fmtDate(w.end)})`);
-  }
+    ...experienceLines(data),
+    "",
+  ];
 
   if (accomplishments.length) {
-    push("", "## Selected accomplishments", "");
-    for (const [company, items] of byCompany(accomplishments)) {
-      push(`### ${company}`, "");
-      for (const a of items) {
-        const meta = [a.area, ...a.tags].filter(Boolean).join(", ");
-        push(`- **${a.headline.replace(/\.$/, "")}.** ${a.bullet}${meta ? ` _(${meta})_` : ""}`);
-      }
-      push("");
+    out.push("## Selected accomplishments", "");
+    const groups = byCompany(accomplishments);
+    for (const [company, items] of groups) {
+      if (groups.length > 1) out.push(`### ${company}`, "");
+      for (const a of items) out.push(`- ${a.bullet}`);
+      out.push("");
     }
-  } else {
-    push("");
   }
 
-  push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
+  out.push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
   const workTags = accomplishmentTags(accomplishments);
-  if (workTags.length) push(`Used at work: ${workTags.join(", ")}.`, "");
-  push(`Technologies used in projects: ${techStack(data).join(", ")}.`, "");
+  if (workTags.length) out.push(`Used at work: ${workTags.join(", ")}.`, "");
 
-  push("## Personal projects", "", ...byDateDesc(data.projects).map((pr) => `${projectLine(pr)} (${fmtDate(pr.date)})`), "");
-
-  push("## University projects", "", ...byDateDesc(data.school_projects).map((pr) => `${projectLine(pr)} (${fmtDate(pr.date)})`), "");
-
-  push(
-    "## Education",
-    "",
-    `${p.education.degree ? `${p.education.degree}, ` : ""}${p.education.school}, ${p.education.start}–${p.education.end}.`,
-    "",
-    "Selected coursework:",
-    "",
-  );
-  for (const s of byDateDesc(data.school)) {
-    push(`- ${s.semester}: ${s.classes.map((c) => `${c.name} (${c.code})`).join("; ")}`);
-  }
-  push("");
+  out.push("## Projects", "", ...featuredProjects(data).map(projectLine), "");
+  out.push(`Last updated ${new Date().toISOString().slice(0, 10)} from ${SITE_URL}.`, "");
 
   return out.join("\n");
 }

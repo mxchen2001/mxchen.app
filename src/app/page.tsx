@@ -49,7 +49,7 @@ export default async function Home() {
           <>
             <h3>Selected work</h3>
             <ul>
-              {accomplishments.map((a) => (
+              {accomplishments.slice(0, 8).map((a) => (
                 <li key={a.id}>
                   {a.company}: {a.bullet}
                 </li>

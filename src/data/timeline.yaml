@@ -13,11 +13,9 @@ profile:
   location: San Francisco Bay Area, CA
   summary: >-
     Xige "Michael" Chen is a Senior Software Engineer at Roblox in the San Francisco Bay Area,
-    working on avatar systems. He joined Roblox as an intern in 2022, went full-time in August 2023,
-    and was promoted to Senior in April 2026. He studied Electrical and Computer Engineering at
-    UT Austin (2019–2023), where he was a teaching assistant for Computer Architecture (EE 460N)
-    and Introduction to Computing (EE 306). Outside work he ships side projects end to end:
-    LLM tooling, consumer web apps, and developer tools.
+    building backend and ML-serving systems for avatar creation in Roblox Studio. He has been at
+    Roblox full-time since 2023 (Senior since 2026), after interning there in 2022, and studied
+    Electrical and Computer Engineering at UT Austin.
   education:
     school: The University of Texas at Austin
     school_url: https://www.utexas.edu
