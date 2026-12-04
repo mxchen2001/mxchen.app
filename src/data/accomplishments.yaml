@@ -12,10 +12,17 @@ accomplishments:
       - Technical leadership
       - Design docs
       - Temporal
+      - DAG scheduling
       - Triton
       - Workflow orchestration
       - GPU capacity planning
       - ML model serving
+      - LLM gateway
+      - Model evaluation
+      - Telemetry
+      - Content filtering
+      - Load testing
+      - Rate limiting
       - Generative AI
   - id: P-02
     company: Roblox
@@ -24,7 +31,9 @@ accomplishments:
     keywords:
       - API design
       - Data contracts
+      - Config-driven design
       - Game engine integration
+      - Engine APIs
       - ML inference
       - Cross-team collaboration
   - id: P-03
@@ -35,9 +44,13 @@ accomplishments:
       - System design
       - Service orchestration
       - Load balancing
+      - Async processing
       - Capacity planning
       - Caching
       - ML inference
+      - UGC validation
+      - Integration testing
+      - SLAs
       - Design docs
   - id: P-04
     company: Roblox
@@ -50,6 +63,7 @@ accomplishments:
       - Capacity planning
       - Scalability
       - Latency optimization
+      - P95 latency
   - id: P-05
     company: Roblox
     theme: Scale and performance
@@ -62,6 +76,8 @@ accomplishments:
       - Distributed systems
       - Async processing
       - Concurrency
+      - Shadow traffic
+      - GPU utilization
   - id: P-06
     company: Roblox
     theme: Scale and performance
@@ -72,17 +88,19 @@ accomplishments:
       - Telemetry
       - Latency optimization
       - Distributed pipelines
+      - Versioning
   - id: P-07
     company: Roblox
     theme: Scale and performance
     text: Migrated production avatar auto-setup to a new modular pipeline with zero downtime after shadow testing, cutting failures by about 40%, ending daily success-rate swings, and adding system-level success metrics.
     keywords:
       - Migrations
-      - Shadow traffic
       - Zero-downtime migrations
+      - Shadow traffic
       - Reliability engineering
       - Metrics design
       - Grafana
+      - Rigging
   - id: P-08
     company: Roblox
     theme: ML serving infrastructure
@@ -90,9 +108,14 @@ accomplishments:
     keywords:
       - Async processing
       - AWS
+      - AWS S3
+      - Presigned URLs
+      - Queueing
       - ML inference
       - Generative AI
-      - Queueing
+      - Image moderation
+      - Content moderation
+      - Upload pipelines
   - id: P-09
     company: Roblox
     theme: ML serving infrastructure
@@ -101,19 +124,30 @@ accomplishments:
       - Migrations
       - Containers
       - Docker
+      - Async workers
       - GPU infrastructure
-      - Load balancing
+      - GPU allocation
+      - Model weights
+      - Object storage
       - Configuration management
+      - Load balancing
+      - Segmentation models
       - Cost optimization
+      - Cross-team collaboration
   - id: P-10
     company: Roblox
     theme: ML serving infrastructure
-    text: Took Material Generator to general availability at 99.9% availability by moving model serving to async, then added webhook callbacks that removed separate result processors, cutting latency and cost and enabling active-active serving.
+    text: Took Material Generator to general availability at 99.9% availability by moving model serving to async, added webhook callbacks that removed separate result processors and enabled gateway-level load balancing and active-active serving, and optimized its Stable Diffusion and PBR models for throughput and cost.
     keywords:
       - ML model serving
       - Webhooks
       - Event-driven architecture
+      - Gateway load balancing
+      - Active-active
       - High availability
+      - Stable Diffusion
+      - Diffusion models
+      - PBR materials
       - Cost optimization
   - id: P-11
     company: Roblox
@@ -122,10 +156,13 @@ accomplishments:
     keywords:
       - Microservices
       - Generative AI
+      - Texture generation
+      - UV unwrapping
+      - Mesh processing
       - SignalR
       - Real-time updates
       - Push notifications
-      - Mesh processing
+      - Long-running jobs
   - id: P-12
     company: Roblox
     theme: Reliability and delivery
@@ -136,6 +173,7 @@ accomplishments:
       - High availability
       - Incident response
       - Long-running jobs
+      - Distributed pipelines
   - id: P-13
     company: Roblox
     theme: Reliability and delivery
@@ -143,27 +181,38 @@ accomplishments:
     keywords:
       - CI/CD
       - Testing
+      - Unit testing
+      - Test environments
       - Shadow traffic
       - Staged rollouts
       - Model deployment
       - Release engineering
+      - Versioning
   - id: P-14
     company: Roblox
     theme: Reliability and delivery
-    text: Own on-call for the team's live backends, with playbooks, dashboards and alerts that kept GA services stable through AWS and platform upgrades.
+    text: Own on-call for the team's live backends, with playbooks, dashboards and alerts that kept GA services stable through AWS and platform upgrades, and started agent-driven automation of routine upkeep.
     keywords:
       - On-call
       - Observability
       - Monitoring
+      - Alerting
+      - Dashboards
       - Runbooks
+      - Dependency upgrades
+      - Agentic automation
+      - AWS
   - id: P-15
     company: Roblox
     theme: APIs and 3D pipelines
-    text: Led the avatar setup service's migration to gRPC, decoupling service logic so new integrations no longer require service rewrites.
+    text: Led the avatar setup service's migration to gRPC, decoupling service logic so new integrations no longer require service rewrites, and consolidated duplicated quota logic from generative AI services into one shared quota service.
     keywords:
       - gRPC
       - Migrations
       - Refactoring
+      - Tech debt reduction
+      - Microservices
+      - Quotas
   - id: P-16
     company: Roblox
     theme: APIs and 3D pipelines
@@ -173,6 +222,7 @@ accomplishments:
       - Microservices
       - Rigging
       - Release engineering
+      - Cross-team collaboration
   - id: P-17
     company: Roblox
     theme: APIs and 3D pipelines
@@ -180,7 +230,11 @@ accomplishments:
     keywords:
       - 3D graphics
       - Mesh processing
+      - Mesh decimation
+      - Texture processing
       - Blender
       - glTF
+      - OBJ
       - Batch processing
       - Algorithms
+      - Automation
