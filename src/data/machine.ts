@@ -3,6 +3,7 @@
 
 import type { TimelineData, Profile, ProjectItem } from "@/data/loader";
 import { normalizeDate } from "@/data/utils";
+import { type Accomplishment, accomplishmentTags, byCompany } from "@/data/accomplishments";
 
 export const SITE_URL = "https://www.mxchen.app";
 export const OG_IMAGE =
@@ -50,13 +51,23 @@ export function techStack(data: TimelineData): string[] {
 const LINK_LABELS: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn", blog: "Blog" };
 const label = (k: string) => LINK_LABELS[k] ?? k[0].toUpperCase() + k.slice(1);
 
+function dedupe(items: string[]): string[] {
+  const seen = new Set<string>();
+  return items.filter((x) => {
+    const k = x.toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 function sameAs(p: Profile): string[] {
   return Object.values(p.links ?? {}).filter(Boolean);
 }
 
 // ---------------------------------------------------------------- JSON-LD
 
-export function buildJsonLd(data: TimelineData) {
+export function buildJsonLd(data: TimelineData, accomplishments: Accomplishment[] = []) {
   const p = data.profile;
   return {
     "@context": "https://schema.org",
@@ -85,7 +96,7 @@ export function buildJsonLd(data: TimelineData) {
         name: p.education.school,
         ...(p.education.school_url ? { url: p.education.school_url } : {}),
       },
-      knowsAbout: [...p.skills, ...techStack(data)],
+      knowsAbout: dedupe([...p.skills, ...accomplishmentTags(accomplishments), ...techStack(data)]),
       sameAs: sameAs(p),
       ...(p.contact ? { email: p.contact } : {}),
     },
@@ -101,7 +112,7 @@ function projectLine(pr: ProjectItem): string {
 }
 
 /** Short index per the llms.txt convention (https://llmstxt.org). */
-export function buildLlmsTxt(data: TimelineData): string {
+export function buildLlmsTxt(data: TimelineData, accomplishments: Accomplishment[] = []): string {
   const p = data.profile;
   const active = byDateDesc(data.projects.filter((x) => !x.archived));
   const lines = [
@@ -113,10 +124,18 @@ export function buildLlmsTxt(data: TimelineData): string {
     "",
     "## Profile",
     "",
-    `- [Full profile](${SITE_URL}/llms-full.txt): experience, skills, projects, education, and coursework in one Markdown file`,
+    `- [Full profile](${SITE_URL}/llms-full.txt): experience${accomplishments.length ? `, ${accomplishments.length} selected accomplishments` : ""}, skills, projects, education, and coursework in one Markdown file`,
     `- [Website](${SITE_URL}/): personal homepage`,
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- [${label(k)}](${v})`),
     "",
+    ...(accomplishments.length
+      ? [
+          "## Selected work",
+          "",
+          ...accomplishments.slice(0, 6).map((a) => `- [${a.headline || a.id}](${SITE_URL}/llms-full.txt): ${a.bullet}`),
+          "",
+        ]
+      : []),
     "## Projects",
     "",
     ...active.map(projectLine),
@@ -130,7 +149,7 @@ export function buildLlmsTxt(data: TimelineData): string {
 }
 
 /** Everything in one Markdown document: a resume an LLM can quote from. */
-export function buildLlmsFullTxt(data: TimelineData): string {
+export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplishment[] = []): string {
   const p = data.profile;
   const out: string[] = [];
   const push = (...l: string[]) => out.push(...l);
@@ -162,7 +181,24 @@ export function buildLlmsFullTxt(data: TimelineData): string {
     push(`- ${w.title}, ${w.desc} (${fmtDate(w.date)} – ${fmtDate(w.end)})`);
   }
 
-  push("", "## Skills", "", ...p.skills.map((s) => `- ${s}`), "", `Technologies used in projects: ${techStack(data).join(", ")}.`, "");
+  if (accomplishments.length) {
+    push("", "## Selected accomplishments", "");
+    for (const [company, items] of byCompany(accomplishments)) {
+      push(`### ${company}`, "");
+      for (const a of items) {
+        const meta = [a.area, ...a.tags].filter(Boolean).join(", ");
+        push(`- **${a.headline.replace(/\.$/, "")}.** ${a.bullet}${meta ? ` _(${meta})_` : ""}`);
+      }
+      push("");
+    }
+  } else {
+    push("");
+  }
+
+  push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
+  const workTags = accomplishmentTags(accomplishments);
+  if (workTags.length) push(`Used at work: ${workTags.join(", ")}.`, "");
+  push(`Technologies used in projects: ${techStack(data).join(", ")}.`, "");
 
   push("## Personal projects", "", ...byDateDesc(data.projects).map((pr) => `${projectLine(pr)} (${fmtDate(pr.date)})`), "");
 

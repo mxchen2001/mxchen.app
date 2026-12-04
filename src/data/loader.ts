@@ -36,6 +36,7 @@ interface Profile {
   links: Record<string, string>;
   contact?: string;
   open_to?: string;
+  accomplishments_csv?: string;
 }
 
 interface App {

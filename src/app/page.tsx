@@ -1,12 +1,16 @@
 import Portfolio from "@/components/Portfolio";
 import AppGrid from "@/components/AppGrid";
 import { loadTimelineData } from "@/data/loader";
+import { loadAccomplishments } from "@/data/accomplishments";
 import { buildJsonLd, displayName, headline, SITE_URL } from "@/data/machine";
 
-export default function Home() {
+export const revalidate = 86400; // pick up Accomplishments sheet edits daily
+
+export default async function Home() {
   const data = loadTimelineData();
   const p = data.profile;
-  const jsonLd = buildJsonLd(data);
+  const accomplishments = await loadAccomplishments(p.accomplishments_csv);
+  const jsonLd = buildJsonLd(data, accomplishments);
 
   return (
     <div className="h-screen flex flex-col items-center justify-center px-4 overflow-hidden">
@@ -41,6 +45,18 @@ export default function Home() {
             Full profile as Markdown: <a href={`${SITE_URL}/llms-full.txt`}>{SITE_URL}/llms-full.txt</a>
           </li>
         </ul>
+        {accomplishments.length > 0 && (
+          <>
+            <h3>Selected work</h3>
+            <ul>
+              {accomplishments.map((a) => (
+                <li key={a.id}>
+                  {a.company}: {a.bullet}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       <h1 className="text-xs uppercase tracking-[0.3em] text-white/40 mb-6">
