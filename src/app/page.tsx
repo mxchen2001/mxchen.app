@@ -1,7 +1,7 @@
 import Portfolio from "@/components/Portfolio";
 import AppGrid from "@/components/AppGrid";
 import { loadTimelineData } from "@/data/loader";
-import { loadAccomplishments } from "@/data/accomplishments";
+import { loadAccomplishments, accomplishmentTags } from "@/data/accomplishments";
 import { buildJsonLd, displayName, headline, SITE_URL } from "@/data/machine";
 
 export const revalidate = 86400; // pick up Accomplishments sheet edits daily
@@ -35,6 +35,9 @@ export default async function Home() {
             {p.education.school} ({p.education.start}–{p.education.end})
           </li>
           <li>Skills: {p.skills.join("; ")}</li>
+          {accomplishments.length > 0 && (
+            <li>Work keywords: {accomplishmentTags(accomplishments).join(", ")}</li>
+          )}
           {p.open_to && <li>Open to: {p.open_to}</li>}
           {Object.entries(p.links ?? {}).map(([k, v]) => (
             <li key={k}>

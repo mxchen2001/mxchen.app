@@ -119,6 +119,32 @@ export function accomplishmentTags(items: Accomplishment[]): string[] {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
 }
 
+/**
+ * Tags grouped under the area where each is used most, e.g.
+ * [["ML Infrastructure", ["ML inference", "Generative AI", ...]], ...]. Areas with the most tags come first.
+ */
+export function tagsByArea(items: Accomplishment[]): [string, string[]][] {
+  const counts = new Map<string, Map<string, number>>(); // tag -> area -> uses
+  const total = new Map<string, number>();
+  for (const a of items) {
+    const area = a.area || "Other";
+    for (const t of a.tags) {
+      if (!counts.has(t)) counts.set(t, new Map());
+      const byArea = counts.get(t)!;
+      byArea.set(area, (byArea.get(area) ?? 0) + 1);
+      total.set(t, (total.get(t) ?? 0) + 1);
+    }
+  }
+  const groups = new Map<string, string[]>();
+  for (const [tag, byArea] of counts) {
+    const home = [...byArea.entries()].sort((x, y) => y[1] - x[1])[0][0];
+    if (!groups.has(home)) groups.set(home, []);
+    groups.get(home)!.push(tag);
+  }
+  for (const tags of groups.values()) tags.sort((x, y) => (total.get(y) ?? 0) - (total.get(x) ?? 0));
+  return [...groups.entries()].sort((x, y) => y[1].length - x[1].length);
+}
+
 /** Group by company, keeping the sheet's order (strongest first). */
 export function byCompany(items: Accomplishment[]): [string, Accomplishment[]][] {
   const groups = new Map<string, Accomplishment[]>();

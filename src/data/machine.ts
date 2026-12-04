@@ -3,7 +3,7 @@
 
 import type { TimelineData, Profile, ProjectItem } from "@/data/loader";
 import { normalizeDate, dateYear } from "@/data/utils";
-import { type Accomplishment, accomplishmentTags, byCompany } from "@/data/accomplishments";
+import { type Accomplishment, accomplishmentTags, byCompany, tagsByArea } from "@/data/accomplishments";
 
 export const SITE_URL = "https://www.mxchen.app";
 export const OG_IMAGE =
@@ -189,9 +189,14 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
     }
   }
 
+  const keywordGroups = tagsByArea(accomplishments);
+  if (keywordGroups.length) {
+    out.push("## Keywords from work", "");
+    for (const [area, tags] of keywordGroups) out.push(`- ${area}: ${tags.join(", ")}`);
+    out.push("");
+  }
+
   out.push("## Skills", "", ...p.skills.map((s) => `- ${s}`), "");
-  const workTags = accomplishmentTags(accomplishments);
-  if (workTags.length) out.push(`Used at work: ${workTags.join(", ")}.`, "");
 
   out.push("## Projects", "", ...featuredProjects(data).map(projectLine), "");
   out.push(`Last updated ${new Date().toISOString().slice(0, 10)} from ${SITE_URL}.`, "");
