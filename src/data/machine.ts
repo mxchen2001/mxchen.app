@@ -39,7 +39,7 @@ function absolute(url: string): string {
   return url.startsWith("/") ? `${SITE_URL}${url}` : url;
 }
 
-const LINK_LABELS: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn", blog: "Blog" };
+const LINK_LABELS: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn", blog: "Blog", instagram: "Instagram" };
 const label = (k: string) => LINK_LABELS[k] ?? k[0].toUpperCase() + k.slice(1);
 
 function dedupe(items: string[]): string[] {

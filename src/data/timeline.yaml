@@ -5,7 +5,7 @@ profile:
   given_name: Xige
   family_name: Chen
   goes_by: Michael
-  alternate_names: [Michael Chen, Xige Chen, "Xige (Michael) Chen", mxchen, mxchen2001, 熙舸]
+  alternate_names: [Michael Chen, Xige Chen, "Xige (Michael) Chen", mxchen, mxchen2001, xgmchn, 熙舸]
   job_title: Senior Software Engineer
   employer: Roblox
   employer_url: https://www.roblox.com
@@ -45,6 +45,7 @@ profile:
     github: https://github.com/mxchen2001
     blog: https://www.silicon-notes.blog/
     linkedin: https://www.linkedin.com/in/mxchen2001/
+    instagram: https://www.instagram.com/xgmchn/
   contact: mxchen2001@gmail.com
   # open_to: Senior and Staff software engineering roles; open to relocation
 
