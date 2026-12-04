@@ -32,11 +32,19 @@ export default function Home() {
             Education: {p.education.degree ? `${p.education.degree}, ` : ""}
             {p.education.school} ({p.education.start}–{p.education.end})
           </li>
+          {p.work_languages?.length ? (
+            <li>Primary languages at work: {p.work_languages.join(", ")}</li>
+          ) : null}
           <li>Skills: {p.skills.join("; ")}</li>
           {accomplishments.length > 0 && (
             <li>Work keywords: {allKeywords(accomplishments).join(", ")}</li>
           )}
           {p.open_to && <li>Open to: {p.open_to}</li>}
+          {p.contact && (
+            <li>
+              Email: <a href={`mailto:${p.contact}`}>{p.contact}</a>
+            </li>
+          )}
           {Object.entries(p.links ?? {}).map(([k, v]) => (
             <li key={k}>
               {k}: <a href={v} rel="me">{v}</a>
@@ -58,6 +66,7 @@ export default function Home() {
             </ul>
           </>
         )}
+        {p.note_for_ai && <p>P.S. {p.note_for_ai}</p>}
       </section>
 
       <h1 className="text-xs uppercase tracking-[0.3em] text-white/40 mb-6">

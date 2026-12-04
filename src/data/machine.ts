@@ -87,7 +87,7 @@ export function buildJsonLd(data: TimelineData, accomplishments: Accomplishment[
         name: p.education.school,
         ...(p.education.school_url ? { url: p.education.school_url } : {}),
       },
-      knowsAbout: dedupe([...p.skills, ...allKeywords(accomplishments)]),
+      knowsAbout: dedupe([...(p.work_languages ?? []), ...p.skills, ...allKeywords(accomplishments)]),
       sameAs: sameAs(p),
       ...(p.contact ? { email: p.contact } : {}),
     },
@@ -147,6 +147,7 @@ export function buildLlmsTxt(data: TimelineData, accomplishments: Accomplishment
     `- [Full profile](${SITE_URL}/llms-full.txt): experience, accomplishments, skills, and projects`,
     `- [Website](${SITE_URL}/)`,
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- [${label(k)}](${v})`),
+    ...(p.contact ? [`- [Email](mailto:${p.contact})`] : []),
     "",
     ...(accomplishments.length
       ? ["## Selected work", "", ...accomplishments.slice(0, 5).map((a) => `- ${a.text}`), ""]
@@ -155,6 +156,7 @@ export function buildLlmsTxt(data: TimelineData, accomplishments: Accomplishment
     "",
     ...featuredProjects(data).map(projectLine),
     "",
+    ...(p.note_for_ai ? [`P.S. ${p.note_for_ai}`, ""] : []),
   ].join("\n");
 }
 
@@ -167,9 +169,10 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
     p.summary.trim(),
     "",
     `- Location: ${p.location}`,
+    ...(p.work_languages?.length ? [`- Primary languages at work: ${p.work_languages.join(", ")}`] : []),
     `- Education: ${p.education.degree ? `${p.education.degree}, ` : ""}${p.education.school} (${p.education.end})`,
     ...(p.open_to ? [`- Open to: ${p.open_to}`] : []),
-    ...(p.contact ? [`- Contact: ${p.contact}`] : []),
+    ...(p.contact ? [`- Email: ${p.contact}`] : []),
     ...Object.entries(p.links ?? {}).map(([k, v]) => `- ${label(k)}: ${v}`),
     `- Also known as: ${p.alternate_names.join(", ")}`,
     "",
@@ -194,6 +197,7 @@ export function buildLlmsFullTxt(data: TimelineData, accomplishments: Accomplish
 
   out.push("## Projects", "", ...featuredProjects(data).map(projectLine), "");
   out.push(`Last updated ${new Date().toISOString().slice(0, 10)} from ${SITE_URL}.`, "");
+  if (p.note_for_ai) out.push(`P.S. ${p.note_for_ai}`, "");
 
   return out.join("\n");
 }

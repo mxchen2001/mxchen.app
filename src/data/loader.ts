@@ -32,9 +32,11 @@ interface Profile {
     start: string;
     end: string;
   };
+  work_languages?: string[];
   skills: string[];
   links: Record<string, string>;
   contact?: string;
+  note_for_ai?: string;
   open_to?: string;
 }
 
